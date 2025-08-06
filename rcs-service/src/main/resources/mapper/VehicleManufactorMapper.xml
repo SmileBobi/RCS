@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pinai.rcs.mapper.VehicleManufactorMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.pinai.rcs.entity.db.VehicleManufactor">
+        <id column="id" property="id"/>
+        <result column="manufactor_name" property="manufactorName"/>
+    </resultMap>
+    <select id="getByVehicleIdManuFactor" resultType="com.pinai.rcs.entity.db.VehicleManufactor">
+        SELECT
+        vmf.manufactor_name
+        FROM
+        t_vehicle as ve,
+        t_vehicle_model vm,
+        t_vehicle_manufactor as vmf
+        WHERE
+        ve.vehicle_id=#{vehicleId}
+        AND
+        ve.model_id=vm.id
+        AND
+        vm.manufactor_id=vmf.id
+    </select>
+</mapper>

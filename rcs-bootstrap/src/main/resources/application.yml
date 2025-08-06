@@ -1,0 +1,41 @@
+spring:
+  profiles:
+    active: test
+
+server:
+  servlet:
+    context-path: /api
+
+sa-token:
+  is-log: true
+  token-name: token
+  timeout: -1
+  activity-timeout: 86400
+  is-share: false
+  is-read-body: true
+  is-read-cookie: false
+  token-style: simple-uuid
+
+rcs:
+  simulate: false
+  project:
+    version: rcs-1.0.0
+  ignored:
+    urls: #安全路径白名单
+      - /swagger-ui.html
+      - /doc.html
+      - /swagger-resources/**
+      - /swagger/**
+      - /**/v2/api-docs
+      - /**/*.js
+      - /**/*.css
+      - /**/*.png
+      - /**/*.ico
+      - /webjars/springfox-swagger-ui/**
+      - /actuator/**
+      - /druid/**
+      - /**/user/login
+      - /**/user/logout
+      - /**/user/getUserInfo
+      - /**/task/**
+      - /**/test/**

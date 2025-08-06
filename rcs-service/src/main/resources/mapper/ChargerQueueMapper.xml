@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.pinai.rcs.mapper.ChargerQueueMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.pinai.rcs.entity.db.ChargerQueue">
+
+    </resultMap>
+    <select id="getPageTaskQueue" resultType="com.pinai.rcs.entity.db.ChargerQueue">
+        SELECT
+        *
+        FROM
+        (
+        ( SELECT * FROM t_charger_queue AS t1 WHERE t1.task_status = 0 ) UNION ALL
+        ( SELECT * FROM t_charger_queue AS t2 WHERE t2.task_status = 1 AND t2.priority = 0 ORDER BY t2.kwh ASC) UNION ALL
+        ( SELECT * FROM t_charger_queue AS t3 WHERE t3.task_status = 1 AND t3.priority = 1 ORDER BY t3.kwh ASC)
+        ) AS queue
+        <if test="pageSize!=0">
+            LIMIT #{pageNo},#{pageSize}
+        </if>
+    </select>
+</mapper>
